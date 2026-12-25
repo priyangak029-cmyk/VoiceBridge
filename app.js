@@ -4,6 +4,8 @@ const $ = (id) => document.getElementById(id);
 const video = $("camera");
 let recognizer = null, stream = null, rafId = null, lastVideoTime = -1;
 let lastSpokenGesture = "", speechRecognition = null;
+const languagePicker = $("voiceLanguage");
+const selectedLanguage = () => languagePicker?.value || "en-IN";
 
 const messages = {
   Open_Palm: "Hello. I am using VoiceBridge to communicate.",
@@ -44,7 +46,7 @@ function speak(text) {
   }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-IN";
+  utterance.lang = selectedLanguage();
   window.speechSynthesis.speak(utterance);
 }
 
@@ -136,7 +138,7 @@ $("clearText").addEventListener("click", () => $("spokenText").value = "");
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SpeechRecognition) {
   speechRecognition = new SpeechRecognition();
-  speechRecognition.lang = "en-IN";
+  speechRecognition.lang = selectedLanguage();
   speechRecognition.interimResults = true;
   speechRecognition.continuous = true;
   speechRecognition.onresult = (event) => {
@@ -152,6 +154,7 @@ if (SpeechRecognition) {
   };
   $("startListening").addEventListener("click", () => {
     try {
+      speechRecognition.lang = selectedLanguage();
       speechRecognition.start();
       $("startListening").disabled = true;
       $("stopListening").disabled = false;
