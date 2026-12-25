@@ -34,12 +34,12 @@
         <div><p class="eyebrow">SUGGESTED MESSAGE</p><div class="message" id="messageResult">Your message will appear here.</div></div>
         <button class="button speak" id="speakGesture" disabled>🔊 Speak message</button>
       </div>
-      <p class="small muted" id="modelStatus">AI model has not been loaded yet.</p>
+      <p class="small muted" id="modelStatus" role="status" aria-live="polite">Loading AI gesture model…</p>
     </section>
     <section class="panel">
       <div class="section-heading"><div><p class="eyebrow">MODE 02</p><h2>Voice to text</h2></div><span class="status">Speech input</span></div>
       <p class="muted">Speak a short sentence. If speech recognition is unavailable in your browser, type your message instead.</p>
-      <div class="actions"><button class="button primary" id="startListening">🎙 Start speaking</button><button class="button secondary" id="stopListening" disabled>Stop</button></div>
+      <label for="voiceLanguage">Voice language</label><select id="voiceLanguage" class="language-select"><option value="en-IN">English (India)</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="hi-IN">हिन्दी (Hindi)</option></select><div class="actions"><button class="button primary" id="startListening">🎙 Start speaking</button><button class="button secondary" id="stopListening" disabled>Stop</button></div>
       <label for="spokenText">Recognized or typed text</label>
       <textarea id="spokenText" rows="3" placeholder="Your words will appear here…"></textarea>
       <div class="actions"><button class="button secondary" id="speakText">🔊 Read aloud</button><button class="button secondary" id="clearText">Clear</button></div>
