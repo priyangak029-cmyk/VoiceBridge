@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A mobile-friendly accessibility communication prototype using hand gestures, speech and text.">
+  <title>VoiceBridge — Communication without barriers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span>VoiceBridge</span></a>
+    <span class="tag">ACCESSIBILITY • AI DEMO</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">COMMUNICATION WITHOUT BARRIERS</p>
+      <h1>Every gesture deserves<br><span>to be understood.</span></h1>
+      <p class="intro">A camera-based hand-gesture and voice communication prototype. Try the live demo below.</p>
+    </section>
+    <section class="notice" role="note"><strong>Prototype note:</strong> This first version recognizes a small set of general hand gestures using a pre-trained model. It is not a validated Indian Sign Language (ISL) translator. Do not use it for emergencies or essential communication.</section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">MODE 01</p><h2>Gesture to voice</h2></div><span class="status" id="cameraStatus">Camera off</span></div>
+      <p class="muted">Allow camera access, hold one hand in view, and try an open palm, thumbs up, victory sign or closed fist.</p>
+      <div class="video-wrap">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="video-placeholder" id="videoPlaceholder"><div class="camera-icon">◎</div><span>Your camera preview appears here</span></div>
+        <div class="camera-chip" id="gestureChip">Waiting for gesture</div>
+      </div>
+      <div class="actions"><button class="button primary" id="startCamera">Start camera</button><button class="button secondary" id="stopCamera" disabled>Stop camera</button></div>
+      <div class="result-card">
+        <div><p class="eyebrow">DETECTED GESTURE</p><div class="result" id="gestureResult">—</div></div>
+        <div><p class="eyebrow">SUGGESTED MESSAGE</p><div class="message" id="messageResult">Your message will appear here.</div></div>
+        <button class="button speak" id="speakGesture" disabled>🔊 Speak message</button>
+      </div>
+      <p class="small muted" id="modelStatus">AI model has not been loaded yet.</p>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">MODE 02</p><h2>Voice to text</h2></div><span class="status">Speech input</span></div>
+      <p class="muted">Speak a short sentence. If speech recognition is unavailable in your browser, type your message instead.</p>
+      <div class="actions"><button class="button primary" id="startListening">🎙 Start speaking</button><button class="button secondary" id="stopListening" disabled>Stop</button></div>
+      <label for="spokenText">Recognized or typed text</label>
+      <textarea id="spokenText" rows="3" placeholder="Your words will appear here…"></textarea>
+      <div class="actions"><button class="button secondary" id="speakText">🔊 Read aloud</button><button class="button secondary" id="clearText">Clear</button></div>
+      <p class="small muted" id="speechStatus">Ready.</p>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">ABOUT THIS DEMO</p><h2>Built for a more accessible future.</h2>
+      <p class="muted">VoiceBridge is being developed toward two-way communication support. The next milestone is a carefully tested, consent-based ISL vocabulary dataset and model, followed by sign-language video or avatar output.</p>
+      <div class="feature-grid">
+        <div class="feature"><span>👋</span><strong>Hand gestures</strong><small>Live camera detection</small></div>
+        <div class="feature"><span>💬</span><strong>Readable text</strong><small>On-screen messages</small></div>
+        <div class="feature"><span>🔊</span><strong>Speech output</strong><small>Browser voice synthesis</small></div>
+        <div class="feature"><span>🎙</span><strong>Voice input</strong><small>Browser speech recognition</small></div>
+      </div>
+    </section>
+    <footer>VoiceBridge • Student hackathon prototype • Not a substitute for a qualified interpreter</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
